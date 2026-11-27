@@ -1,7 +1,5 @@
 import RPi.GPIO as GPIO
 from time import sleep
-from matplotlib import pyplot as plt
-import numpy as np
 
 GPIO.setwarnings(False)
 

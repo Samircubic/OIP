@@ -14,15 +14,17 @@ def dec2bin(value):
     return [int(bit) for bit in format(value, '08b')]
 
 def adc_sar():
-    value = 0
-    for value in range(256):
-        signal = dec2bin(value)
-        GPIO.output(dac, signal)
+    low, high = 0, 255
+    while low < high:
+        trial = (low + high) // 2
+        GPIO.output(dac, dec2bin(trial))
         time.sleep(0.03)
-        comp_value = GPIO.input(comp)
-        if comp_value == 1:
-            return value
-    return value
+        if GPIO.input(comp):
+            high = trial
+        else:
+            low = trial + 1
+    GPIO.output(dac, dec2bin(low))
+    return low
 
 try:
     while True:

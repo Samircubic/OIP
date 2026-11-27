@@ -24,7 +24,7 @@ try:
                     print("Number have to be >=0")
                 elif num > 255:
                     print("Number is out of range [0,255]")
-        except Exception:
+        except ValueError:
             if num == "q": break
             print("You have to type a number, not string")
 
